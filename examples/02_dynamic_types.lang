@@ -1,0 +1,18 @@
+method print(value)
+begin
+    asm("printv", value);
+end;
+
+method main()
+var value;
+begin
+    value := 42;
+    print(value);
+    print("\n");
+    value := "the same variable now contains text";
+    print(value);
+    print("\n");
+    value := false;
+    print(value);
+    print("\n");
+end;

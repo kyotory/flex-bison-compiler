@@ -1,0 +1,18 @@
+method print(value)
+begin
+    asm("printv", value);
+end;
+
+method add(a: int, b: int): int
+begin
+    a + b;
+end;
+
+method main(): int
+var result;
+begin
+    result := add(20, 22);
+    print(result);
+    print("\n");
+    result;
+end;

@@ -1,0 +1,25 @@
+method print(value)
+begin
+    asm("printv", value);
+end;
+
+method factorial(n: int): int
+var result;
+begin
+    if n <= 1 then
+        result := 1;
+    else
+        result := n * factorial(n - 1);
+
+    result;
+end;
+
+method main()
+var value;
+begin
+    value := factorial(5);
+
+    print("factorial(5) = ");
+    print(value);
+    print("\n");
+end;

@@ -1,0 +1,31 @@
+method print(value)
+begin
+    asm("printv", value);
+end;
+
+method newarray(size)
+var result;
+begin
+    asm("allocarray", result, size);
+    result;
+end;
+
+method length(items): int
+var result: int;
+begin
+    asm("arraylen", result, items);
+    result;
+end;
+
+method main()
+var values;
+begin
+    values := newarray(3);
+    values[0] := 10;
+    values[1] := 20;
+    values[2] := 30;
+    print(values[1]);
+    print("\n");
+    print(length(values));
+    print("\n");
+end;

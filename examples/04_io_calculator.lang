@@ -1,0 +1,63 @@
+method print(value)
+begin
+    asm("printv", value);
+end;
+
+method input(): string
+var value: string;
+begin
+    asm("inputv");
+    asm("inputstr", value);
+    value;
+end;
+
+method charcode(text: string): int
+var result: int;
+begin
+    asm("charcode", result, text);
+    result;
+end;
+
+method toint(text: string): int
+var result: int;
+begin
+    asm("toint", result, text);
+    result;
+end;
+
+method main()
+var accumulator, operation, operand;
+begin
+    accumulator := 0;
+    print("operation (+, -, *, /; q to quit): ");
+    operation := charcode(input());
+
+    while operation != charcode("q") && operation != 0 do
+        begin
+            print("operand: ");
+            operand := toint(input());
+
+            if operation == charcode("+") then
+                accumulator := accumulator + operand;
+            else if operation == charcode("-") then
+                accumulator := accumulator - operand;
+            else if operation == charcode("*") then
+                accumulator := accumulator * operand;
+            else if operation == charcode("/") then
+                begin
+                    if operand != 0 then
+                        accumulator := accumulator / operand;
+                    else
+                        print("division by zero\n");
+                end;
+            else
+                print("unknown operation\n");
+
+            print("result: ");
+            print(accumulator);
+            print("\n");
+            print("operation (+, -, *, /; q to quit): ");
+            operation := charcode(input());
+        end;
+    print("bye\n");
+end;
